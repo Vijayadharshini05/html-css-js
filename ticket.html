@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Booking</title>
+    <link src="result.js">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: Poppins, Arial;
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 18px rgba(0,0,0,0.2);
+            animation: slideIn 1s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        label {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+            font-size: 15px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #6a11cb;
+            color: white;
+            border: none;
+            font-size: 17px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #5011a3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h1>Book Your Ticket</h1>
+
+        <form action="result.html" method="get">
+
+            <label>Name</label>
+            <input type="text" name="name" required>
+
+            <label>Movie Name</label>
+            <select name="movie">
+                <option>Ghilli</option>
+                <option>Kaththi</option>
+                <option>Master</option>
+                <option>Leo</option>
+                <option>Jailer</option>
+            </select>
+
+            <label>Number of Tickets</label>
+            <input type="number" name="tickets" required>
+
+            <label>Theater Name</label>
+            <input type="text" name="theater" required>
+
+            <label>Seat Block</label>
+            <select name="seat">
+                <option>A Block</option>
+                <option>B Block</option>
+                <option>C Block</option>
+                <option>D Block</option>
+            </select>
+
+            <button class="btn" type="submit">Confirm Booking</button>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Ticket</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: Poppins, Arial;
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ticket-card {
+            width: 500px;
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 0 18px rgba(0,0,0,0.2);
+            animation: zoomIn 1s;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        h2 {
+            text-align: center;
+            color: #185a9d;
+        }
+
+        p {
+            font-size: 18px;
+            padding: 8px 0;
+            color: #333;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            text-align: center;
+            background: #f7971e;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: block;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background: #d67e00;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ticket-card">
+        <h2>Your Booking Details</h2>
+
+        <p><b>Name:</b> <span id="name"></span></p>
+        <p><b>Movie:</b> <span id="movie"></span></p>
+        <p><b>Tickets:</b> <span id="tickets"></span></p>
+        <p><b>Theater:</b> <span id="theater"></span></p>
+        <p><b>Seat Block:</b> <span id="seat"></span></p>
+
+        <a href="ticket.html" class="btn">Book Another Ticket</a>
+    </div>
+
+    <script>
+        const p = new URLSearchParams(window.location.search);
+        document.getElementById("name").textContent = p.get("name");
+        document.getElementById("movie").textContent = p.get("movie");
+        document.getElementById("tickets").textContent = p.get("tickets");
+        document.getElementById("theater").textContent = p.get("theater");
+        document.getElementById("seat").textContent = p.get("seat");
+    </script>
+
+</body>
+</html>
